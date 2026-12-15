@@ -1,0 +1,10 @@
+{
+  "Project": "examples/FragmentTexturePack/FragmentTexturePack.csproj",
+  "Repository": "https://github.com/HaseoSora/ChaosGate",
+  "Owners": [
+    "HaseoSora"
+  ],
+  "InternalName": "FragmentTexturePack",
+  "Commit": "200213d3adbb2be13487d9577812688725daebb1",
+  "Changelog": "2.0.0: Load prepared 4x Fragment texture packs on Vulkan and DX12 through the official streamed texture API."
+}
