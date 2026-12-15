@@ -5,6 +5,6 @@
     "HaseoSora"
   ],
   "InternalName": "FragmentTexturePack",
-  "Commit": "200213d3adbb2be13487d9577812688725daebb1",
-  "Changelog": "2.0.0: Load prepared 4x Fragment texture packs on Vulkan and DX12 through the official streamed texture API."
+  "Commit": "22f544f358ef2b5e63d7893144f2d04fd0098634",
+  "Changelog": "2.0.1: Load bundled 4x texture files from the plugin directory, with fallback to existing pack locations."
 }
