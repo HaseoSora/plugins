@@ -1,0 +1,101 @@
+# Merges an update of a published plugin when its owner sent it and it builds. Signing and publishing stay with the maintainers.
+name: Plugin update
+run-name: "Update PR #${{ github.event.pull_request.number }} ${{ github.event.pull_request.head.sha }}"
+
+# Runs the files of main, never those of the pull request.
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, ready_for_review]
+    branches: [main]
+
+permissions: {}
+
+concurrency:
+  group: update-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    if: ${{ !github.event.pull_request.draft }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      auto: ${{ steps.check.outputs.auto }}
+      name: ${{ steps.check.outputs.name }}
+      version: ${{ steps.check.outputs.version }}
+      repository: ${{ steps.check.outputs.repository }}
+      project: ${{ steps.check.outputs.project }}
+      commit: ${{ steps.check.outputs.commit }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: check
+        run: python3 .github/scripts/check_update.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+
+  # Runs the author's build files: no secrets, no write access, no cache.
+  build:
+    needs: check
+    if: needs.check.outputs.auto == 'true'
+    runs-on: windows-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 8.0.x
+      - id: app
+        shell: pwsh
+        run: |
+          $tag = gh release view --repo dotChaosGate/ChaosGate --json tagName --jq .tagName
+          if ($LASTEXITCODE) { throw 'no ChaosGate release found' }
+          "tag=$tag" >> $env:GITHUB_OUTPUT
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - shell: pwsh
+        run: >
+          .github/scripts/build.ps1 -Name $env:NAME -Version $env:VERSION -Repository $env:REPOSITORY
+          -Commit $env:COMMIT -Project $env:PROJECT -Tag $env:TAG -Work "$env:RUNNER_TEMP\work" -Out "$env:RUNNER_TEMP\plugin"
+        env:
+          NAME: ${{ needs.check.outputs.name }}
+          VERSION: ${{ needs.check.outputs.version }}
+          REPOSITORY: ${{ needs.check.outputs.repository }}
+          COMMIT: ${{ needs.check.outputs.commit }}
+          PROJECT: ${{ needs.check.outputs.project }}
+          TAG: ${{ steps.app.outputs.tag }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: plugin
+          path: ${{ runner.temp }}/plugin
+          if-no-files-found: error
+          retention-days: 90
+
+  merge:
+    needs: [check, build]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      # The hash is the one that was checked; GitHub refuses the merge when the branch moved since.
+      - run: >
+          gh api -X PUT "repos/$GITHUB_REPOSITORY/pulls/$PR/merge" -f merge_method=merge -f sha="$HEAD_SHA"
+          -f commit_title="Merge $NAME $VERSION update (#$PR)" -f commit_message=""
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          NAME: ${{ needs.check.outputs.name }}
+          VERSION: ${{ needs.check.outputs.version }}

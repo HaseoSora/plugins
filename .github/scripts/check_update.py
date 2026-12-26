@@ -1,0 +1,165 @@
+"""Decides whether a pull request is a plugin update that its owner may merge without a maintainer.
+
+Reads the pull request through the API and never runs anything from it. Exit 1 means the author has to fix something.
+"""
+import json
+import os
+import posixpath
+import re
+import subprocess
+import sys
+import tempfile
+import urllib.parse
+
+REPO = 'dotChaosGate/plugins'
+LIST_URL = 'https://github.com/%s/releases/download/plugins/pluginmaster.json' % REPO
+MANIFEST = re.compile(r'submissions/([A-Za-z0-9._-]+)/manifest\.json')
+SOURCE = re.compile(r'https://github\.com/([A-Za-z0-9-]+/[A-Za-z0-9._-]+?)(?:\.git)?/?')
+VERSION = re.compile(r'[0-9]{1,9}(\.[0-9]{1,9}){1,3}')
+MAY_CHANGE = ('Commit', 'Changelog')
+MAX_CHANGELOG = 2000
+
+
+class Review(Exception):
+    """A maintainer has to look at it."""
+
+
+class Refused(Exception):
+    """The author has to fix it."""
+
+
+def no_repeats(pairs):
+    out = dict(pairs)
+    if len(out) != len(pairs):
+        raise ValueError('a key is repeated')
+    return out
+
+
+def parse(text, what):
+    try:
+        data = json.loads(text, object_pairs_hook=no_repeats)
+    except ValueError as e:
+        raise Refused('%s is not valid JSON: %s' % (what, e))
+    if not isinstance(data, dict):
+        raise Refused('%s must be a JSON object.' % what)
+    return data
+
+
+def version(text):
+    if not isinstance(text, str) or not VERSION.fullmatch(text):
+        raise Refused('Version "%s" must be like 1.2.3.' % text)
+    return tuple(int(x) for x in (text.split('.') + ['0', '0'])[:4])
+
+
+def decide(author, files, before_text, after_text, published, source):
+    """files: [(path, status)]. published: {name: version}. source: an object with has_commit() and read()."""
+    if len(files) != 1 or files[0][1] != 'modified' or not MANIFEST.fullmatch(files[0][0]) or before_text is None:
+        raise Review('This is not an update of one published manifest.')
+    folder = MANIFEST.fullmatch(files[0][0]).group(1)
+    before = parse(before_text, 'manifest.json on main')
+    if author.lower() not in [x.lower() for x in before['Owners']]:
+        raise Review('%s is not in Owners of %s.' % (author, folder))
+    after = parse(after_text, 'manifest.json')
+    changed = sorted(k for k in before.keys() | after.keys() if before.get(k) != after.get(k))
+    locked = [k for k in changed if k not in MAY_CHANGE]
+    if locked:
+        raise Review('%s changed.' % ', '.join(locked))
+    name = before['InternalName']
+    if name != folder or name not in published:
+        raise Review('%s has no published version yet.' % folder)
+
+    commit, changelog = after['Commit'], after['Changelog']
+    if 'Commit' not in changed:
+        raise Refused('Commit did not change.')
+    if not isinstance(commit, str) or not re.fullmatch('[0-9a-f]{40}', commit):
+        raise Refused('Commit must be the full 40 character hash.')
+    if not isinstance(changelog, str) or not changelog.strip() or len(changelog) > MAX_CHANGELOG:
+        raise Refused('Changelog must have 1 to %d characters.' % MAX_CHANGELOG)
+    if not source.has_commit(commit):
+        raise Refused('Commit %s is not on a branch or tag of %s.' % (commit, before['Repository']))
+    text = source.read(commit, posixpath.join(posixpath.dirname(before['Project']), 'plugin.json'))
+    if text is None:
+        raise Refused('There is no plugin.json next to %s at that commit.' % before['Project'])
+    plugin = parse(text, 'plugin.json')
+    if plugin.get('InternalName') != name:
+        raise Refused('InternalName in plugin.json is not %s.' % name)
+    if version(plugin.get('Version')) <= version(published[name]):
+        raise Refused('Version %s in plugin.json must be higher than the published %s.' % (plugin['Version'], published[name]))
+    return {'name': name, 'version': plugin['Version'], 'repository': before['Repository'], 'project': before['Project'],
+            'commit': commit, 'previous': before['Commit']}
+
+
+class Source:
+    def __init__(self, url, folder):
+        if not SOURCE.fullmatch(url):
+            raise Review('Repository is not a GitHub address.')
+        self.git_dir = folder
+        subprocess.run(['git', 'clone', '-q', '--bare', url, folder], check=True, env=dict(os.environ, GIT_TERMINAL_PROMPT='0'))
+
+    def git(self, *args):
+        return subprocess.run(['git', '-C', self.git_dir, *args], capture_output=True)
+
+    # GitHub also serves commits of forks under the parent's address, so the commit has to be reachable from a ref here.
+    def has_commit(self, commit):
+        r = self.git('for-each-ref', '--contains', commit, '--format=%(refname)', 'refs/heads', 'refs/tags')
+        return r.returncode == 0 and bool(r.stdout.strip())
+
+    def read(self, commit, path):
+        r = self.git('show', '%s:%s' % (commit, path))
+        return r.stdout.decode('utf-8-sig', 'replace') if r.returncode == 0 else None
+
+
+def api(path, raw=False):
+    accept = 'application/vnd.github.raw+json' if raw else 'application/vnd.github+json'
+    r = subprocess.run(['gh', 'api', 'repos/%s/%s' % (REPO, path), '-H', 'Accept: ' + accept], capture_output=True)
+    if r.returncode:
+        if b'HTTP 404' in r.stderr:
+            return None
+        sys.exit(r.stderr.decode(errors='replace'))
+    text = r.stdout.decode('utf-8-sig')
+    return text if raw else json.loads(text)
+
+
+def published_versions():
+    r = subprocess.run(['curl', '-fsSL', '--retry', '3', LIST_URL], capture_output=True, check=True)
+    return {p['InternalName']: p['Version'] for p in json.loads(r.stdout.decode('utf-8-sig'))['Plugins']}
+
+
+def report(line, result=None):
+    line = ' '.join(line.split())
+    print(line)
+    if os.environ.get('GITHUB_STEP_SUMMARY'):
+        with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as f:
+            f.write(line + '\n')
+    if os.environ.get('GITHUB_OUTPUT'):
+        with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as f:
+            f.write('auto=%s\n' % ('true' if result else 'false'))
+            for key, value in (result or {}).items():
+                f.write('%s=%s\n' % (key, value))
+
+
+def main():
+    sha, author = os.environ['HEAD_SHA'], os.environ['AUTHOR']
+    # Compared by hash, so a push during the check cannot swap the files; the merge names the same hash.
+    files = [(f['filename'], f['status']) for f in api('compare/main...' + sha)['files']]
+    path = files[0][0] if files else ''
+    known = len(files) == 1 and MANIFEST.fullmatch(path)
+    before = api('contents/%s?ref=main' % urllib.parse.quote(path), raw=True) if known else None
+    after = api('contents/%s?ref=%s' % (urllib.parse.quote(path), sha), raw=True) if known else None
+    try:
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
+            source = Source(json.loads(before)['Repository'], os.path.join(tmp, 'source.git')) if before else None
+            result = decide(author, files, before, after, published_versions(), source)
+    except Review as e:
+        report('Waits for a maintainer. %s' % e)
+        return 0
+    except Refused as e:
+        report('Not merged. %s' % e)
+        return 1
+    report('%s %s by %s. [Source changes](%s/compare/%s...%s)' % (
+        result['name'], result['version'], author, result['repository'], result['previous'], result['commit']), result)
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
