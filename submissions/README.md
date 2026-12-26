@@ -24,10 +24,12 @@ Add `submissions/<InternalName>/manifest.json`, using [ExamplePlugin](ExamplePlu
 | `Owners` | GitHub accounts that may send updates. |
 | `Changelog` | What changed in this version. |
 
-For an update, change `Commit` and `Changelog` in the same file. The version in `plugin.json` at that commit must be higher than the one in the list.
+For an update, change `Commit` and `Changelog` in the same file. The version in `plugin.json` at that commit must be higher than the one in the list. When an account in `Owners` sends an update that changes nothing else, it is built and merged automatically. The checks on the pull request say what is wrong if it is not.
+
+A new plugin, or a change to any other field, waits for us.
 
 ## Review
 
-The code at that commit is read in full, built and tested. We may ask for changes in the pull request. Once merged, the plugin is signed and published with the next plugin release.
+The code at that commit is read in full, built and tested. For an update we read what changed since the published version, before it is signed. We may ask for changes in the pull request. Once merged, the plugin is signed and published with the next plugin release.
 
 A published plugin can be revoked if a later version breaks the rules or the game.
