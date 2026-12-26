@@ -138,18 +138,50 @@ def report(line, result=None):
                 f.write('%s=%s\n' % (key, value))
 
 
-def main():
-    sha, author = os.environ['HEAD_SHA'], os.environ['AUTHOR']
+def check(sha, author):
     # Compared by hash, so a push during the check cannot swap the files; the merge names the same hash.
     files = [(f['filename'], f['status']) for f in api('compare/main...' + sha)['files']]
     path = files[0][0] if files else ''
     known = len(files) == 1 and MANIFEST.fullmatch(path)
     before = api('contents/%s?ref=main' % urllib.parse.quote(path), raw=True) if known else None
     after = api('contents/%s?ref=%s' % (urllib.parse.quote(path), sha), raw=True) if known else None
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
+        source = Source(json.loads(before)['Repository'], os.path.join(tmp, 'source.git')) if before else None
+        return decide(author, files, before, after, published_versions(), source)
+
+
+def merge(sha, run_id):
+    """Merges the open pull request at this hash when the check passes here too and that run built it."""
+    built = [j for j in api('actions/runs/%s/jobs' % run_id)['jobs'] if j['name'] == 'build' and j['conclusion'] == 'success']
+    if not built:
+        return report('Waits for a maintainer. Nothing was built.')
+    for pr in api('pulls?state=open&base=main&per_page=100'):
+        if pr['head']['sha'] != sha or pr['draft']:
+            continue
+        try:
+            result = check(sha, pr['user']['login'])
+        except (Review, Refused) as e:
+            report('#%d is not merged. %s' % (pr['number'], e))
+            continue
+        put_merge(pr['number'], sha, 'Merge %s %s update (#%d)' % (result['name'], result['version'], pr['number']))
+        return report('Merged #%d, %s %s.' % (pr['number'], result['name'], result['version']))
+    report('No open pull request to merge at %s.' % sha)
+
+
+# GitHub refuses the merge when the branch is no longer at this hash.
+def put_merge(number, sha, title):
+    subprocess.run(['gh', 'api', '-X', 'PUT', 'repos/%s/pulls/%d/merge' % (REPO, number), '-f', 'merge_method=merge',
+                    '-f', 'sha=' + sha, '-f', 'commit_title=' + title, '-f', 'commit_message='], check=True)
+
+
+def main():
+    sha = os.environ['HEAD_SHA']
+    if sys.argv[1:] == ['merge']:
+        merge(sha, os.environ['RUN_ID'])
+        return 0
+    author = os.environ['AUTHOR']
     try:
-        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
-            source = Source(json.loads(before)['Repository'], os.path.join(tmp, 'source.git')) if before else None
-            result = decide(author, files, before, after, published_versions(), source)
+        result = check(sha, author)
     except Review as e:
         report('Waits for a maintainer. %s' % e)
         return 0

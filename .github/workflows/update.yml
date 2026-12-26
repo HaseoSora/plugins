@@ -1,10 +1,8 @@
-# Merges an update of a published plugin when its owner sent it and it builds. Signing and publishing stay with the maintainers.
+# Checks a pull request and builds it when it is an update by the plugin's owner. merge.yml merges it afterwards.
 name: Plugin update
-run-name: "Update PR #${{ github.event.pull_request.number }} ${{ github.event.pull_request.head.sha }}"
 
-# Runs the files of main, never those of the pull request.
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
     branches: [main]
 
@@ -40,7 +38,7 @@ jobs:
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
           AUTHOR: ${{ github.event.pull_request.user.login }}
 
-  # Runs the author's build files: no secrets, no write access, no cache.
+  # Runs the author's build files.
   build:
     needs: check
     if: needs.check.outputs.auto == 'true'
@@ -80,22 +78,3 @@ jobs:
           path: ${{ runner.temp }}/plugin
           if-no-files-found: error
           retention-days: 90
-
-  merge:
-    needs: [check, build]
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    permissions:
-      contents: write
-      pull-requests: write
-    steps:
-      # The hash is the one that was checked; GitHub refuses the merge when the branch moved since.
-      - run: >
-          gh api -X PUT "repos/$GITHUB_REPOSITORY/pulls/$PR/merge" -f merge_method=merge -f sha="$HEAD_SHA"
-          -f commit_title="Merge $NAME $VERSION update (#$PR)" -f commit_message=""
-        env:
-          GH_TOKEN: ${{ github.token }}
-          PR: ${{ github.event.pull_request.number }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-          NAME: ${{ needs.check.outputs.name }}
-          VERSION: ${{ needs.check.outputs.version }}
