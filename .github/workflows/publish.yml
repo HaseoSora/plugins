@@ -1,0 +1,70 @@
+# Signs and publishes merged updates of listed plugins by other authors. New plugins and ours are published by hand.
+name: Publish plugin updates
+
+on:
+  workflow_run:
+    workflows: [Merge plugin update]
+    types: [completed]
+  schedule:
+    - cron: '23 5 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  owed:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      owed: ${{ steps.owed.outputs.owed }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - id: owed
+        run: python3 .github/scripts/publish_updates.py owed
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+  publish:
+    needs: owed
+    if: needs.owed.outputs.owed == 'true'
+    runs-on: windows-latest
+    timeout-minutes: 20
+    environment: plugin-updates
+    permissions:
+      actions: read
+      contents: write
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 8.0.x
+      - name: Build the signing tool of the newest ChaosGate release
+        shell: pwsh
+        run: |
+          $tag = gh release view --repo dotChaosGate/ChaosGate --json tagName --jq .tagName
+          if ($LASTEXITCODE) { throw 'no ChaosGate release found' }
+          git clone -q -c core.autocrlf=false --depth 1 -c advice.detachedHead=false --branch $tag https://github.com/dotChaosGate/ChaosGate "$env:RUNNER_TEMP\chaosgate"
+          if ($LASTEXITCODE) { throw 'ChaosGate could not be cloned' }
+          dotnet publish "$env:RUNNER_TEMP\chaosgate\tools\ChaosGate.Sign" -c Release -o "$env:RUNNER_TEMP\sign" -nologo -v q
+          if ($LASTEXITCODE) { throw 'the signing tool does not build' }
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - shell: pwsh
+        run: python .github/scripts/publish_updates.py publish "$env:RUNNER_TEMP\sign\chaosgate-sign.exe"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHAOSGATE_UPDATES_KEY: ${{ secrets.CHAOSGATE_UPDATES_KEY }}

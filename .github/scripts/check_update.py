@@ -9,10 +9,11 @@ import re
 import subprocess
 import sys
 import tempfile
+import time
 import urllib.parse
 
 REPO = 'dotChaosGate/plugins'
-LIST_URL = 'https://github.com/%s/releases/download/plugins/pluginmaster.json' % REPO
+DOWNLOAD = 'https://github.com/%s/releases/download/plugins/' % REPO
 MANIFEST = re.compile(r'submissions/([A-Za-z0-9._-]+)/manifest\.json')
 SOURCE = re.compile(r'https://github\.com/([A-Za-z0-9-]+/[A-Za-z0-9._-]+?)(?:\.git)?/?')
 VERSION = re.compile(r'[0-9]{1,9}(\.[0-9]{1,9}){1,3}')
@@ -52,7 +53,7 @@ def version(text):
 
 
 def decide(author, files, before_text, after_text, published, source):
-    """files: [(path, status)]. published: {name: version}. source: an object with has_commit() and read()."""
+    """files: [(path, status)]. published: {name: entry}. source: an object with has_commit() and read()."""
     if len(files) != 1 or files[0][1] != 'modified' or not MANIFEST.fullmatch(files[0][0]) or before_text is None:
         raise Review('This is not an update of one published manifest.')
     folder = MANIFEST.fullmatch(files[0][0]).group(1)
@@ -83,8 +84,11 @@ def decide(author, files, before_text, after_text, published, source):
     plugin = parse(text, 'plugin.json')
     if plugin.get('InternalName') != name:
         raise Refused('InternalName in plugin.json is not %s.' % name)
-    if version(plugin.get('Version')) <= version(published[name]):
-        raise Refused('Version %s in plugin.json must be higher than the published %s.' % (plugin['Version'], published[name]))
+    if version(plugin.get('Version')) <= version(published[name]['Version']):
+        raise Refused('Version %s in plugin.json must be higher than the published %s.' % (plugin['Version'], published[name]['Version']))
+    for key in ('Name', 'Author'):
+        if (plugin.get(key) or '') != published[name][key]:
+            raise Review('%s in plugin.json changed.' % key)
     return {'name': name, 'version': plugin['Version'], 'repository': before['Repository'], 'project': before['Project'],
             'commit': commit, 'previous': before['Commit']}
 
@@ -120,9 +124,29 @@ def api(path, raw=False):
     return text if raw else json.loads(text)
 
 
-def published_versions():
-    r = subprocess.run(['curl', '-fsSL', '--retry', '3', LIST_URL], capture_output=True, check=True)
-    return {p['InternalName']: p['Version'] for p in json.loads(r.stdout.decode('utf-8-sig'))['Plugins']}
+def fetch(name):
+    """A published file, or None when it does not exist."""
+    r = subprocess.run(['curl', '-sSL', '--retry', '3', '-H', 'Cache-Control: no-cache', '-w', '%{stderr}%{http_code}', '-o', '-',
+                        '%s%s?t=%d' % (DOWNLOAD, urllib.parse.quote(name), time.time_ns())], capture_output=True)
+    code = r.stderr.decode(errors='replace')[-3:]
+    if r.returncode or code not in ('200', '404'):
+        raise RuntimeError('%s could not be read (%s)' % (name, r.stderr.decode(errors='replace')[-200:]))
+    return r.stdout if code == '200' else None
+
+
+def entries(data):
+    return {p['InternalName']: p for p in json.loads(data.decode('utf-8-sig'))['Plugins']} if data else {}
+
+
+def published_entries():
+    """The main list, each plugin with the higher version of the main and the updates list."""
+    main, updates = entries(fetch('pluginmaster.json')), entries(fetch('pluginmaster-updates.json'))
+    if not main:
+        raise RuntimeError('the plugin list is missing')
+    for name, entry in updates.items():
+        if name in main and version(entry['Version']) > version(main[name]['Version']):
+            main[name] = dict(main[name], Version=entry['Version'])
+    return main
 
 
 def report(line, result=None):
@@ -147,7 +171,7 @@ def check(sha, author):
     after = api('contents/%s?ref=%s' % (urllib.parse.quote(path), sha), raw=True) if known else None
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         source = Source(json.loads(before)['Repository'], os.path.join(tmp, 'source.git')) if before else None
-        return decide(author, files, before, after, published_versions(), source)
+        return decide(author, files, before, after, published_entries(), source)
 
 
 def merge(sha, run_id):
