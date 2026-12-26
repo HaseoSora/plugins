@@ -1,10 +1,10 @@
 {
   "InternalName": "SkillVoiceCallouts",
   "Repository": "https://github.com/HaseoSora/ChaosGate",
-  "Commit": "427902cb178db921a392b8b504442be29fb367f9",
+  "Commit": "e6b9025e2337d39ae8c5aaa6610f0afba3194092",
   "Project": "examples/SkillVoiceCallouts/SkillVoiceCallouts.csproj",
   "Owners": [
     "HaseoSora"
   ],
-  "Changelog": "1.0.1: Optional verified lossless FLAC pack download from a fixed GitHub release, SHA-256 and size verification, safe staged installation; session capture retains one watch until a valid playable session; remote probe summaries only with diagnostics enabled. Includes English/Japanese skill and spell callouts, class-filtered personal voices, previews, independent volumes, and optional class/gender-based remote voices."
+  "Changelog": "1.0.2: Fix repeated local voice callouts during long Pha spell and summon animation cleanup. Each actual cast plays once without adding a cooldown. Existing personal/remote voice options, verified FLAC pack and settings are unchanged."
 }
