@@ -56,8 +56,12 @@ def find_owed(main, updates, manifests, plugin_at):
     for name in sorted(manifests):
         if name not in main or not foreign(main[name]):
             continue
-        plugin = plugin_at(manifests[name])
-        if plugin is None:
+        try:
+            plugin = plugin_at(manifests[name])
+        except (Exception, SystemExit) as e:
+            cu.report('%s could not be checked: %s' % (name, e))
+            continue
+        if not isinstance(plugin, dict):
             continue
         have = [main[name]['Version']] + ([updates[name]['Version']] if name in updates else [])
         try:
@@ -107,8 +111,9 @@ def fetch_build(name, version, manifest, target):
         raise Skip('#%d changed more than the manifest' % number)
     runs = cu.api('actions/workflows/update.yml/runs?event=pull_request&head_sha=%s&status=success&per_page=100' % head)['workflow_runs']
     runs = [r for r in runs if r['head_sha'] == head and r['event'] == 'pull_request' and r['path'].split('@')[0] == '.github/workflows/update.yml']
-    found = [a for r in runs[:1] for a in cu.api('actions/runs/%d/artifacts' % r['id'])['artifacts'] if a['name'] == 'plugin' and not a['expired']]
-    if len(found) != 1:
+    # Another pull request with the same commit has a run too, without a build.
+    found = [a for r in runs for a in cu.api('actions/runs/%d/artifacts' % r['id'])['artifacts'] if a['name'] == 'plugin' and not a['expired']]
+    if not found:
         raise Skip('#%d has no build to download' % number)
     if found[0]['size_in_bytes'] > MAX_BUILD:
         raise Skip('the build is too large')
@@ -136,6 +141,8 @@ def unpack(packed, target):
 def check_build(folder, name, version):
     with open(os.path.join(folder, 'plugin.json'), encoding='utf-8-sig') as f:
         plugin = json.load(f)
+    if not isinstance(plugin, dict):
+        raise Skip('plugin.json in the build is not an object')
     if plugin.get('InternalName') != name or plugin.get('Version') != version:
         raise Skip('the build is %s %s, not %s %s' % (plugin.get('InternalName'), plugin.get('Version'), name, version))
 
@@ -167,7 +174,15 @@ def upload(work, name, data):
     path = os.path.join(work, name)
     with open(path, 'wb') as f:
         f.write(data)
-    gh('release', 'upload', 'plugins', path, '--repo', REPO, '--clobber')
+    # --clobber deletes the old file first, so a failed upload is tried again at once.
+    for left in (3, 2, 1, 0):
+        try:
+            gh('release', 'upload', 'plugins', path, '--repo', REPO, '--clobber')
+            break
+        except RuntimeError:
+            if not left:
+                raise
+            time.sleep(10)
     for _ in range(12):
         if fetch(name) == data:
             return
@@ -215,7 +230,7 @@ def main(args):
         work = tempfile.mkdtemp()
         try:
             publish_one(args[1], name, version, manifest, work)
-        except (Skip, RuntimeError, OSError, ValueError, KeyError, zipfile.BadZipFile) as e:
+        except (Exception, SystemExit) as e:
             failed = 1
             cu.report('%s %s is not published: %s' % (name, version, e))
         finally:

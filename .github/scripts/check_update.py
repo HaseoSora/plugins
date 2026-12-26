@@ -52,14 +52,17 @@ def version(text):
     return tuple(int(x) for x in (text.split('.') + ['0', '0'])[:4])
 
 
-def decide(author, files, before_text, after_text, published, source):
-    """files: [(path, status)]. published: {name: entry}. source: an object with has_commit() and read()."""
+def decide(author, author_id, owner_ids, files, before_text, after_text, published, source):
+    """files: [(path, status)]. owner_ids: {login: number}. published: {name: entry}. source: an object with has_commit() and read()."""
     if len(files) != 1 or files[0][1] != 'modified' or not MANIFEST.fullmatch(files[0][0]) or before_text is None:
         raise Review('This is not an update of one published manifest.')
     folder = MANIFEST.fullmatch(files[0][0]).group(1)
     before = parse(before_text, 'manifest.json on main')
     if author.lower() not in [x.lower() for x in before['Owners']]:
         raise Review('%s is not in Owners of %s.' % (author, folder))
+    # A login can be given up and taken by someone else, the number cannot.
+    if author_id is None or owner_ids.get(author.lower()) != author_id:
+        raise Review('The account number of %s is not the one in owner_ids.json.' % author)
     after = parse(after_text, 'manifest.json')
     changed = sorted(k for k in before.keys() | after.keys() if before.get(k) != after.get(k))
     locked = [k for k in changed if k not in MAY_CHANGE]
@@ -162,16 +165,17 @@ def report(line, result=None):
                 f.write('%s=%s\n' % (key, value))
 
 
-def check(sha, author):
+def check(sha, author, author_id):
     # Compared by hash, so a push during the check cannot swap the files; the merge names the same hash.
     files = [(f['filename'], f['status']) for f in api('compare/main...' + sha)['files']]
     path = files[0][0] if files else ''
     known = len(files) == 1 and MANIFEST.fullmatch(path)
     before = api('contents/%s?ref=main' % urllib.parse.quote(path), raw=True) if known else None
     after = api('contents/%s?ref=%s' % (urllib.parse.quote(path), sha), raw=True) if known else None
+    owner_ids = json.loads(api('contents/.github/owner_ids.json?ref=main', raw=True) or '{}')
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         source = Source(json.loads(before)['Repository'], os.path.join(tmp, 'source.git')) if before else None
-        return decide(author, files, before, after, published_entries(), source)
+        return decide(author, author_id, owner_ids, files, before, after, published_entries(), source)
 
 
 def merge(sha, run_id):
@@ -183,7 +187,7 @@ def merge(sha, run_id):
         if pr['head']['sha'] != sha or pr['draft']:
             continue
         try:
-            result = check(sha, pr['user']['login'])
+            result = check(sha, pr['user']['login'], pr['user']['id'])
         except (Review, Refused) as e:
             report('#%d is not merged. %s' % (pr['number'], e))
             continue
@@ -205,7 +209,7 @@ def main():
         return 0
     author = os.environ['AUTHOR']
     try:
-        result = check(sha, author)
+        result = check(sha, author, int(os.environ['AUTHOR_ID']))
     except Review as e:
         report('Waits for a maintainer. %s' % e)
         return 0
