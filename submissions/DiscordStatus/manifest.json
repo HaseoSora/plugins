@@ -1,10 +1,10 @@
 {
   "InternalName": "DiscordStatus",
   "Repository": "https://github.com/Iziksquirel/DiscordStatus",
-  "Commit": "ceb5ad97dddd12344653eded4bf7b4661116ca83",
+  "Commit": "9922086df5550879dbc0740b72ab58eda2756b1e",
   "Project": "DiscordStatus/DiscordStatus.csproj",
   "Owners": [
     "Iziksquirel"
   ],
-  "Changelog": "1.1.2: first public version."
+  "Changelog": "1.2.0: options can also be changed in the game with the AddOns Menu addon."
 }

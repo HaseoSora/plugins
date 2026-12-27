@@ -1,10 +1,10 @@
 {
   "InternalName": "FlashMail",
   "Repository": "https://github.com/Iziksquirel/FlashMail",
-  "Commit": "e5414a3e211cadccd181b961640506345aad17f3",
+  "Commit": "f59033afbbda26fa0e68019e69749b2491b81352",
   "Project": "FlashMail/FlashMail.csproj",
   "Owners": [
     "Iziksquirel"
   ],
-  "Changelog": "1.2.0: first public version."
+  "Changelog": "1.3.0: options can also be changed in the game with the AddOns Menu addon."
 }

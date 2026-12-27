@@ -1,10 +1,10 @@
 {
   "InternalName": "PartyBubbles",
   "Repository": "https://github.com/Iziksquirel/PartyBubbles",
-  "Commit": "65de5f1120a088588c2fc8f5eb7950385c5d99a5",
+  "Commit": "b0810cd864def5f4f85a371505cb0030545c4dea",
   "Project": "PartyBubbles/PartyBubbles.csproj",
   "Owners": [
     "Iziksquirel"
   ],
-  "Changelog": "1.0.0: first version."
+  "Changelog": "1.1.0: an On/Off switch; options can also be changed in the game with the AddOns Menu addon."
 }
