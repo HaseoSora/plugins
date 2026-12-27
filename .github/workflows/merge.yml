@@ -1,4 +1,4 @@
-# Merges an update of a published plugin when its owner sent it and it was built. Signing and publishing stay with the maintainers.
+# Merges an update of a published plugin when its owner sent it and it was built. publish.yml publishes it afterwards.
 name: Merge plugin update
 
 # Runs the files of main and nothing from the pull request, so it checks everything again itself.
