@@ -23,6 +23,7 @@ Plugins for [ChaosGate](https://github.com/dotChaosGate/ChaosGate). They are sig
 | Ping | Shows your ping to the game server. | ChaosGate |
 | Skill Voice Callouts | English and Japanese voices for skills and spells. The voice pack is a separate 328 MB download. | [HaseoSora](https://github.com/HaseoSora/Skill-Voice-Callouts) |
 | Texture Packs | Loads HD texture packs. | ChaosGate |
+| Word List Notes | Your own names for the phrases in the Word List. | [Izik](https://github.com/Iziksquirel/WordListNotes) |
 
 Downloads are on the [Plugins release](https://github.com/dotChaosGate/plugins/releases/tag/plugins).
 
