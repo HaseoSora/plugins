@@ -1,0 +1,10 @@
+{
+  "InternalName": "WordListNotes",
+  "Repository": "https://github.com/Iziksquirel/WordListNotes",
+  "Commit": "802a6edad4fd99b22a43126bf885294bd5267fb4",
+  "Project": "WordListNotes/WordListNotes.csproj",
+  "Owners": [
+    "Iziksquirel"
+  ],
+  "Changelog": "1.0.0: first public version."
+}
