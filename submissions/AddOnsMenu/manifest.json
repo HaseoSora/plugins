@@ -1,0 +1,10 @@
+{
+  "InternalName": "AddOnsMenu",
+  "Repository": "https://github.com/Iziksquirel/AddOnsMenu",
+  "Commit": "16e89a4b8e875ebd66ef8b49e0df74458f5023cc",
+  "Project": "AddOnsMenu/AddOnsMenu.csproj",
+  "Owners": [
+    "Iziksquirel"
+  ],
+  "Changelog": "1.2.0: first public version."
+}

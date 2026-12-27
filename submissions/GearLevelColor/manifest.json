@@ -1,10 +1,10 @@
 {
   "InternalName": "GearLevelColor",
   "Repository": "https://github.com/Iziksquirel/GearLevelColor",
-  "Commit": "0b7c92f5099218b102ac741c9ffeedb60aa39af4",
+  "Commit": "65a265e7755a75af8076b357d8007b17f1ecbf5e",
   "Project": "GearLevelColor/GearLevelColor.csproj",
   "Owners": [
     "Iziksquirel"
   ],
-  "Changelog": "1.0.0: first version."
+  "Changelog": "1.1.0: an On/Off switch; options can also be changed in the game with the AddOns Menu addon."
 }

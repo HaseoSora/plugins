@@ -1,0 +1,10 @@
+{
+  "InternalName": "StreamerMode",
+  "Repository": "https://github.com/Iziksquirel/StreamerMode",
+  "Commit": "a98d1987754762997421f89436938fa622776974",
+  "Project": "StreamerMode/StreamerMode.csproj",
+  "Owners": [
+    "Iziksquirel"
+  ],
+  "Changelog": "1.0.0: first public version."
+}
