@@ -1,0 +1,10 @@
+{
+  "InternalName": "GearShortcuts",
+  "Repository": "https://github.com/Iziksquirel/GearShortcuts",
+  "Commit": "7719a8f0fbbb91f09a8a3ac49da1f16f72bfd643",
+  "Project": "GearShortcuts/GearShortcuts.csproj",
+  "Owners": [
+    "Iziksquirel"
+  ],
+  "Changelog": "1.0.0: first public version."
+}
