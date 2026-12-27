@@ -1,10 +1,10 @@
 {
   "InternalName": "SkillVoiceCallouts",
   "Repository": "https://github.com/HaseoSora/ChaosGate",
-  "Commit": "e6b9025e2337d39ae8c5aaa6610f0afba3194092",
+  "Commit": "bdde565b57303754ac5b93377ba4a3a1a2b6c405",
   "Project": "examples/SkillVoiceCallouts/SkillVoiceCallouts.csproj",
   "Owners": [
     "HaseoSora"
   ],
-  "Changelog": "1.0.2: Fix repeated local voice callouts during long Pha spell and summon animation cleanup. Each actual cast plays once without adding a cooldown. Existing personal/remote voice options, verified FLAC pack and settings are unchanged."
+  "Changelog": "1.0.3: Add No Voice to every class and save each character's voice preferences independently. English and Japanese choices are saved separately; No Voice mutes that character in both languages. Existing class defaults, remote voices, global settings, and the verified lossless voice pack are unchanged."
 }
