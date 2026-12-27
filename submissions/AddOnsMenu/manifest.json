@@ -1,7 +1,7 @@
 {
   "InternalName": "AddOnsMenu",
   "Repository": "https://github.com/Iziksquirel/AddOnsMenu",
-  "Commit": "d9f560bc08d420e22bd89d3e72dbccbf2c4aebe9",
+  "Commit": "16e89a4b8e875ebd66ef8b49e0df74458f5023cc",
   "Project": "AddOnsMenu/AddOnsMenu.csproj",
   "Owners": [
     "Iziksquirel"
