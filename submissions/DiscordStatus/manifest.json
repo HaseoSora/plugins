@@ -1,10 +1,10 @@
 {
   "InternalName": "DiscordStatus",
   "Repository": "https://github.com/Iziksquirel/DiscordStatus",
-  "Commit": "9922086df5550879dbc0740b72ab58eda2756b1e",
+  "Commit": "6fac7435c072d7db863a6531aaa8db0641af0a7d",
   "Project": "DiscordStatus/DiscordStatus.csproj",
   "Owners": [
     "Iziksquirel"
   ],
-  "Changelog": "1.2.0: options can also be changed in the game with the AddOns Menu addon."
+  "Changelog": "1.3.0: the options on the Status screen and their hint match Custom HUD's look when it draws the menus."
 }
