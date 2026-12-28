@@ -1,10 +1,10 @@
 {
   "InternalName": "GearShortcuts",
   "Repository": "https://github.com/Iziksquirel/GearShortcuts",
-  "Commit": "8f86d1591fa3613a68b5211a92797f82922987db",
+  "Commit": "4ed192b6c86941b85a424c2ccdb2902d4ec22b86",
   "Project": "GearShortcuts/GearShortcuts.csproj",
   "Owners": [
     "Iziksquirel"
   ],
-  "Changelog": "1.0.0: first public version."
+  "Changelog": "1.1.0: works with Custom HUD. The box shows on its Shortcuts page in the same look, and its item details stay on."
 }
