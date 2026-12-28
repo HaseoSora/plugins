@@ -1,0 +1,10 @@
+{
+  "InternalName": "LowHealthWarning",
+  "Repository": "https://github.com/Iziksquirel/LowHealthWarning",
+  "Commit": "d071b5540820c132c58422ca57f71e3fa28682a4",
+  "Project": "LowHealthWarning/LowHealthWarning.csproj",
+  "Owners": [
+    "Iziksquirel"
+  ],
+  "Changelog": "1.1.0: first public version."
+}
