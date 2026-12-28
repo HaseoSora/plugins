@@ -1,10 +1,10 @@
 {
   "InternalName": "FlashMail",
   "Repository": "https://github.com/Iziksquirel/FlashMail",
-  "Commit": "78f17716d2a620bdc3c01426106564b541ee4ba8",
+  "Commit": "e5030299acfe4be467721fbf7a11738ee821412c",
   "Project": "FlashMail/FlashMail.csproj",
   "Owners": [
     "Iziksquirel"
   ],
-  "Changelog": "1.3.1: Flash Mailbox now comes after Party in the Social menu, so that choosing Party with Custom HUD's menus no longer opens the mailbox."
+  "Changelog": "1.4.0: the mailbox matches Custom HUD's look when it draws the menus."
 }
