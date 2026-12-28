@@ -1,10 +1,10 @@
 {
   "InternalName": "GearLevelColor",
   "Repository": "https://github.com/Iziksquirel/GearLevelColor",
-  "Commit": "65a265e7755a75af8076b357d8007b17f1ecbf5e",
+  "Commit": "0f010dc6cbc0ba9e13a6de08ce8920f6f0267c5a",
   "Project": "GearLevelColor/GearLevelColor.csproj",
   "Owners": [
     "Iziksquirel"
   ],
-  "Changelog": "1.1.0: an On/Off switch; options can also be changed in the game with the AddOns Menu addon."
+  "Changelog": "1.1.1: red names also on the equipment page: the list of gear to change to, the piece you wear and your Status page."
 }
