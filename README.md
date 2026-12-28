@@ -19,6 +19,7 @@ Plugins for [ChaosGate](https://github.com/dotChaosGate/ChaosGate). They are sig
 | Inkwell | Cel shading, drawn shadows and sunlight. | ChaosGate |
 | Interface Link | One shared colour for the interface plugins. | ChaosGate |
 | Item Icons | New icons for weapons, armour and items. | ChaosGate |
+| Low Health Warning | Beeps while your HP or a party member's is below 25%. | [Izik](https://github.com/Iziksquirel/LowHealthWarning) |
 | Menu Colours | Recolours the game's menu windows. | ChaosGate |
 | No Camera Shake | Stops the camera from shaking. | [edelarrow](https://github.com/edelarrow/ChaosGate-Plugins) |
 | Notification Sounds | Sounds for party invites, tells and card requests. | [Izik](https://github.com/Iziksquirel/NotificationSounds) |
