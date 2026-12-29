@@ -7,6 +7,7 @@ Plugins for [ChaosGate](https://github.com/dotChaosGate/ChaosGate). They are sig
 | AddOns Menu | Adds a page to the main menu with the options of plugins that support it. | [Izik](https://github.com/Iziksquirel/AddOnsMenu) |
 | Area Map | Corner minimap and a see-through full map. | ChaosGate |
 | Background Controller | Keeps the controller working while the game is in the background. | ChaosGate |
+| Chaos KBM | Keyboard and mouse controls with a hotbar. Early experimental version. | ChaosGate |
 | Chat Box Improvements | Arrow keys, copy and paste in chat, and chat while casting or trading. | [Izik](https://github.com/Iziksquirel/ChatBoxImprovements) |
 | CRT | CRT filters, Mega Bezel and your own RetroArch presets. | ChaosGate |
 | Custom HUD | Replaces the game's HUD with its own plates, player card and target marker. | ChaosGate |
