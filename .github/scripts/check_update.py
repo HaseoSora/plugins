@@ -72,7 +72,7 @@ def decide(author, author_id, owner_ids, files, before_text, after_text, publish
     if name != folder or name not in published:
         raise Review('%s has no published version yet.' % folder)
 
-    commit, changelog = after['Commit'], after['Changelog']
+    commit, changelog = after.get('Commit'), after.get('Changelog')
     if 'Commit' not in changed:
         raise Refused('Commit did not change.')
     if not isinstance(commit, str) or not re.fullmatch('[0-9a-f]{40}', commit):
