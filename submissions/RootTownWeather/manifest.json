@@ -1,0 +1,10 @@
+{
+  "InternalName": "RootTownWeather",
+  "Repository": "https://github.com/Iziksquirel/RootTownWeather",
+  "Commit": "0eaec6999dddaef0359e754fe4ba5f98aa83fad0",
+  "Project": "RootTownWeather/RootTownWeather.csproj",
+  "Owners": [
+    "Iziksquirel"
+  ],
+  "Changelog": "1.0.0: first public version."
+}
