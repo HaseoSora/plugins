@@ -1,10 +1,10 @@
 {
   "InternalName": "GearShortcuts",
   "Repository": "https://github.com/Iziksquirel/GearShortcuts",
-  "Commit": "4ed192b6c86941b85a424c2ccdb2902d4ec22b86",
+  "Commit": "dfcd76c275753c4e0ac994847136e58e90a5a3f1",
   "Project": "GearShortcuts/GearShortcuts.csproj",
   "Owners": [
     "Iziksquirel"
   ],
-  "Changelog": "1.1.0: works with Custom HUD. The box shows on its Shortcuts page in the same look, and its item details stay on."
+  "Changelog": "1.2.0: a flash of light at your hand with a soft sound when you switch weapons. Both can be turned off."
 }
