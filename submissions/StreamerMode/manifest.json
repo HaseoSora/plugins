@@ -1,10 +1,10 @@
 {
   "InternalName": "StreamerMode",
   "Repository": "https://github.com/Iziksquirel/StreamerMode",
-  "Commit": "a98d1987754762997421f89436938fa622776974",
+  "Commit": "78ae61702f6f70d459ad9feec09ad6647cbc0731",
   "Project": "StreamerMode/StreamerMode.csproj",
   "Owners": [
     "Iziksquirel"
   ],
-  "Changelog": "1.0.0: first public version."
+  "Changelog": "1.2.0: hides the mouse pointer while you use a controller.\nNames are also hidden where Custom HUD draws them, with Custom HUD 0.18.6 or later."
 }
