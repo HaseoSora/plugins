@@ -1,0 +1,10 @@
+{
+  "InternalName": "SwearFilter",
+  "Repository": "https://github.com/Iziksquirel/SwearFilter",
+  "Commit": "a95b3269b2517aa1dbdaaf43e24c5032b2ac3d84",
+  "Project": "SwearFilter/SwearFilter.csproj",
+  "Owners": [
+    "Iziksquirel"
+  ],
+  "Changelog": "1.0.0: first public version."
+}
