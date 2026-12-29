@@ -1,0 +1,10 @@
+{
+  "InternalName": "TradeTabs",
+  "Repository": "https://github.com/Iziksquirel/TradeTabs",
+  "Commit": "8f6ec4fc048cd302be904f9b37626f85dd860124",
+  "Project": "TradeTabs/TradeTabs.csproj",
+  "Owners": [
+    "Iziksquirel"
+  ],
+  "Changelog": "1.0.0: first public version."
+}
