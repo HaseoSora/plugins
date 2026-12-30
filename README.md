@@ -20,6 +20,7 @@ Plugins for [ChaosGate](https://github.com/dotChaosGate/ChaosGate). They are sig
 | Inkwell | Cel shading, drawn shadows and sunlight. | ChaosGate |
 | Interface Link | One shared colour for the interface plugins. | ChaosGate |
 | Item Icons | New icons for weapons, armour and items. | ChaosGate |
+| Living Root Towns | Gondolas, airships and far-off players in the root towns. | [Izik](https://github.com/Iziksquirel/LivingRootTowns) |
 | Low Health Warning | Beeps while your HP or a party member's is below 25%. | [Izik](https://github.com/Iziksquirel/LowHealthWarning) |
 | Menu Colours | Recolours the game's menu windows. | ChaosGate |
 | No Camera Shake | Stops the camera from shaking. | [edelarrow](https://github.com/edelarrow/ChaosGate-Plugins) |
@@ -33,6 +34,7 @@ Plugins for [ChaosGate](https://github.com/dotChaosGate/ChaosGate). They are sig
 | Texture Packs | Loads HD texture packs. | ChaosGate |
 | Trade Tabs | Category tabs for your items in the trade window. | [Izik](https://github.com/Iziksquirel/TradeTabs) |
 | Word List Notes | Your own names for the phrases in the Word List. | [Izik](https://github.com/Iziksquirel/WordListNotes) |
+| World Chat Bubbles | World chat in speech bubbles, like area chat. | [Izik](https://github.com/Iziksquirel/WorldBubbles) |
 
 Downloads are on the [Plugins release](https://github.com/dotChaosGate/plugins/releases/tag/plugins).
 
