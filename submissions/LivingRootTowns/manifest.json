@@ -1,0 +1,10 @@
+{
+  "InternalName": "LivingRootTowns",
+  "Repository": "https://github.com/Iziksquirel/LivingRootTowns",
+  "Commit": "820df86f8e8928e1d67e733bc9a27c3a1a0170e5",
+  "Project": "LivingRootTowns/LivingRootTowns.csproj",
+  "Owners": [
+    "Iziksquirel"
+  ],
+  "Changelog": "1.5.1: first public version."
+}
