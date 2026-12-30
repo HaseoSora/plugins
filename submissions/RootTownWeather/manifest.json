@@ -1,10 +1,10 @@
 {
   "InternalName": "RootTownWeather",
   "Repository": "https://github.com/Iziksquirel/RootTownWeather",
-  "Commit": "f1a083e2314ff3d7554c19a9e9767f80a26440df",
+  "Commit": "ce7f3987fdbed4e02765b22b92bdf9e7793d3544",
   "Project": "RootTownWeather/RootTownWeather.csproj",
   "Owners": [
     "Iziksquirel"
   ],
-  "Changelog": "1.0.0: first public version."
+  "Changelog": "1.0.1: a digital clock under the map, with the towns' time, your local time or the server's. Rain, snow and leaves are spread over the whole town and move evenly. Mac Anu's bell is louder and strikes every six hours of the town's time. The poles in Mac Anu's canals go on into the water. A little more weather to find."
 }
