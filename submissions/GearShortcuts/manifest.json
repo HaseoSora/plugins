@@ -1,10 +1,10 @@
 {
   "InternalName": "GearShortcuts",
   "Repository": "https://github.com/Iziksquirel/GearShortcuts",
-  "Commit": "dfcd76c275753c4e0ac994847136e58e90a5a3f1",
+  "Commit": "9fb5f4823fe2ea644194ef5f026b4d58fc325ec6",
   "Project": "GearShortcuts/GearShortcuts.csproj",
   "Owners": [
     "Iziksquirel"
   ],
-  "Changelog": "1.2.0: a flash of light at your hand with a soft sound when you switch weapons. Both can be turned off."
+  "Changelog": "1.2.1: when you switch gear, the new shortcuts are there at once. The old ones no longer show greyed out for a moment."
 }
