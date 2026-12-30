@@ -26,8 +26,10 @@ Plugins for [ChaosGate](https://github.com/dotChaosGate/ChaosGate). They are sig
 | Notification Sounds | Sounds for party invites, tells and card requests. | [Izik](https://github.com/Iziksquirel/NotificationSounds) |
 | Party Chat Bubbles | Party chat in speech bubbles, like area chat. | [Izik](https://github.com/Iziksquirel/PartyBubbles) |
 | Ping | Shows your ping to the game server. | ChaosGate |
+| Root Town - Weather and Time | Weather, day and night in the root towns. | [Izik](https://github.com/Iziksquirel/RootTownWeather) |
 | Skill Voice Callouts | English and Japanese voices for skills and spells. The voice pack is a separate 328 MB download. | [HaseoSora](https://github.com/HaseoSora/Skill-Voice-Callouts) |
 | Streamer Mode | Stars over other players' names, and can hide the chat. | [Izik](https://github.com/Iziksquirel/StreamerMode) |
+| Swear Filter | Stars over swear words in chat and speech bubbles. | [Izik](https://github.com/Iziksquirel/SwearFilter) |
 | Texture Packs | Loads HD texture packs. | ChaosGate |
 | Trade Tabs | Category tabs for your items in the trade window. | [Izik](https://github.com/Iziksquirel/TradeTabs) |
 | Word List Notes | Your own names for the phrases in the Word List. | [Izik](https://github.com/Iziksquirel/WordListNotes) |
