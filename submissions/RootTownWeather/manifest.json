@@ -1,10 +1,10 @@
 {
   "InternalName": "RootTownWeather",
   "Repository": "https://github.com/Iziksquirel/RootTownWeather",
-  "Commit": "ce7f3987fdbed4e02765b22b92bdf9e7793d3544",
+  "Commit": "464c95c1bccf92f7ab10864cf2796e6a940c6d8f",
   "Project": "RootTownWeather/RootTownWeather.csproj",
   "Owners": [
     "Iziksquirel"
   ],
-  "Changelog": "1.0.1: a digital clock under the map, with the towns' time, your local time or the server's. Rain, snow and leaves are spread over the whole town and move evenly. Mac Anu's bell is louder and strikes every six hours of the town's time. The poles in Mac Anu's canals go on into the water. A little more weather to find."
+  "Changelog": "1.0.2: works with Inkwell: its sunlight and shade are there in the root towns too, day and night go with it, people are as dark at night as without it, and its soft glow no longer lays white bands from the bright sky over the houses. The sea of fog below Fort Ouph is softer: it moves in slow waves, and thin haze climbs up the islands instead of a hard line."
 }
