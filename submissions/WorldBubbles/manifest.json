@@ -1,10 +1,10 @@
 {
   "InternalName": "WorldBubbles",
   "Repository": "https://github.com/Iziksquirel/WorldBubbles",
-  "Commit": "4b66fffc0ddf34ddb79ce476c52609dfd5d4c5a9",
+  "Commit": "22288b1f065beffe62e96b323ebce1079362fdc3",
   "Project": "WorldBubbles/WorldBubbles.csproj",
   "Owners": [
     "Iziksquirel"
   ],
-  "Changelog": "1.0.0: first public version."
+  "Changelog": "1.0.1: works with the game update of December 31, 2026."
 }
