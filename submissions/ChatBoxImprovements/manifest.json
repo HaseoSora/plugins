@@ -1,10 +1,10 @@
 {
   "InternalName": "ChatBoxImprovements",
   "Repository": "https://github.com/Iziksquirel/ChatBoxImprovements",
-  "Commit": "a3c32c2c7de893cf89f6f5615709bd030df23311",
+  "Commit": "97527d7331e0f0b23aed2b5e34e8dc13dec4ee52",
   "Project": "ChatBoxImprovements/ChatBoxImprovements.csproj",
   "Owners": [
     "Iziksquirel"
   ],
-  "Changelog": "1.0.1: first public version."
+  "Changelog": "1.0.2: works with the game update of December 31, 2026."
 }
