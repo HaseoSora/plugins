@@ -1,10 +1,10 @@
 {
   "InternalName": "RootTownWeather",
   "Repository": "https://github.com/Iziksquirel/RootTownWeather",
-  "Commit": "832ceeb4b33f19376c0fcc929ada422db6856e6c",
+  "Commit": "a61aea0befee5ca0cc4717e19fdf29a1a4a9d78c",
   "Project": "RootTownWeather/RootTownWeather.csproj",
   "Owners": [
     "Iziksquirel"
   ],
-  "Changelog": "1.1.4: whenever Δ Mac Anu goes dark for New Year's fireworks, the lights in its windows are on, also if that falls in the town's daytime."
+  "Changelog": "1.1.5: works with ChaosGate 0.8.46 while Inkwell is on. Before, the root towns had none of this addon's weather, night and fireworks then."
 }
