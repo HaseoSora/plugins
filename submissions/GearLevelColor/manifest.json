@@ -1,10 +1,10 @@
 {
   "InternalName": "GearLevelColor",
   "Repository": "https://github.com/Iziksquirel/GearLevelColor",
-  "Commit": "646cc847ad933c3708da4b66dbfba43d7e0dd0b1",
+  "Commit": "c62d7e2e8a81d3ed0e75f078e842572411e65953",
   "Project": "GearLevelColor/GearLevelColor.csproj",
   "Owners": [
     "Iziksquirel"
   ],
-  "Changelog": "1.3.0: red names also in the menus that Custom HUD draws, with Custom HUD 0.18.6 or later.\nRed names also in the trade window: your item list and both offers."
+  "Changelog": "1.3.1: works with the game update of December 31, 2026."
 }
