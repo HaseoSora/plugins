@@ -1,10 +1,10 @@
 {
   "InternalName": "AddOnsMenu",
   "Repository": "https://github.com/Iziksquirel/AddOnsMenu",
-  "Commit": "e1c890b43d2f401d73a501dbee0e02bc6300f409",
+  "Commit": "d539f0f6993590b3f13f7736465b06dcccb87246",
   "Project": "AddOnsMenu/AddOnsMenu.csproj",
   "Owners": [
     "Iziksquirel"
   ],
-  "Changelog": "1.3.0: the pages match Custom HUD's look when it draws the menus."
+  "Changelog": "1.3.1: works with the game update of December 31, 2026."
 }
