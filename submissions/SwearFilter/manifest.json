@@ -1,10 +1,10 @@
 {
   "InternalName": "SwearFilter",
   "Repository": "https://github.com/Iziksquirel/SwearFilter",
-  "Commit": "a95b3269b2517aa1dbdaaf43e24c5032b2ac3d84",
+  "Commit": "5ce243019cae4a1071187102e7f5ca9e437c5edf",
   "Project": "SwearFilter/SwearFilter.csproj",
   "Owners": [
     "Iziksquirel"
   ],
-  "Changelog": "1.0.0: first public version."
+  "Changelog": "1.0.1: works with the game update of December 31, 2026."
 }
