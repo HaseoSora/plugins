@@ -1,10 +1,10 @@
 {
   "InternalName": "LivingRootTowns",
   "Repository": "https://github.com/Iziksquirel/LivingRootTowns",
-  "Commit": "820df86f8e8928e1d67e733bc9a27c3a1a0170e5",
+  "Commit": "e5419506fb7bd53be80bd847f8d186a9954cb737",
   "Project": "LivingRootTowns/LivingRootTowns.csproj",
   "Owners": [
     "Iziksquirel"
   ],
-  "Changelog": "1.5.1: first public version."
+  "Changelog": "1.6.0: The airships over Carmina dock before the fireworks of Root Town - Weather and Time and leave again after them."
 }
