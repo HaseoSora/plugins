@@ -1,10 +1,10 @@
 {
   "InternalName": "RootTownWeather",
   "Repository": "https://github.com/Iziksquirel/RootTownWeather",
-  "Commit": "772d1f3887bc11bbd5f69b2ea40e1ec0dcf99bd9",
+  "Commit": "732053693bbf9e06df67b0c56626cc3a72fd420f",
   "Project": "RootTownWeather/RootTownWeather.csproj",
   "Owners": [
     "Iziksquirel"
   ],
-  "Changelog": "1.1.2: works with the game's update of December 31. New Year's fireworks have new times: at 12, 3, 6 and 9 o'clock ET, ten minutes each, from midnight as January 1 begins to 9 PM on January 7. The towns go dark only for each show and then back to their usual hour and weather. Rain can be heard now, and the row for the fireworks' volume counts for it too."
+  "Changelog": "1.1.3: in the Christmas Mac Anu no more red and green lights in the air where the snowman stood."
 }
