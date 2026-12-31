@@ -1,10 +1,10 @@
 {
   "InternalName": "PartyBubbles",
   "Repository": "https://github.com/Iziksquirel/PartyBubbles",
-  "Commit": "b0810cd864def5f4f85a371505cb0030545c4dea",
+  "Commit": "dac778230d19443ea8bc1e33022ab9228e8a4d2d",
   "Project": "PartyBubbles/PartyBubbles.csproj",
   "Owners": [
     "Iziksquirel"
   ],
-  "Changelog": "1.1.0: an On/Off switch; options can also be changed in the game with the AddOns Menu addon."
+  "Changelog": "1.1.1: works with the game update of December 31, 2026."
 }
