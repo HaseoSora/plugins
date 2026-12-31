@@ -1,10 +1,10 @@
 {
   "InternalName": "TradeTabs",
   "Repository": "https://github.com/Iziksquirel/TradeTabs",
-  "Commit": "8f6ec4fc048cd302be904f9b37626f85dd860124",
+  "Commit": "a55515fefd2b3de46da5e0b18d3ae088baaa1f89",
   "Project": "TradeTabs/TradeTabs.csproj",
   "Owners": [
     "Iziksquirel"
   ],
-  "Changelog": "1.0.0: first public version."
+  "Changelog": "1.0.1: works with the game update of December 31, 2026."
 }
