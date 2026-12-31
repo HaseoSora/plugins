@@ -1,10 +1,10 @@
 {
   "InternalName": "DiscordStatus",
   "Repository": "https://github.com/Iziksquirel/DiscordStatus",
-  "Commit": "6fac7435c072d7db863a6531aaa8db0641af0a7d",
+  "Commit": "6eae54101ab7025c0d853137b41d471106a3eb75",
   "Project": "DiscordStatus/DiscordStatus.csproj",
   "Owners": [
     "Iziksquirel"
   ],
-  "Changelog": "1.3.0: the options on the Status screen and their hint match Custom HUD's look when it draws the menus."
+  "Changelog": "1.3.1: works with the game update of December 31, 2026."
 }
