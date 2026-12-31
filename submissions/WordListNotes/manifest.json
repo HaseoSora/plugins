@@ -1,10 +1,10 @@
 {
   "InternalName": "WordListNotes",
   "Repository": "https://github.com/Iziksquirel/WordListNotes",
-  "Commit": "802a6edad4fd99b22a43126bf885294bd5267fb4",
+  "Commit": "dafddc4d25c0968043ac8fec82b817787f8782ba",
   "Project": "WordListNotes/WordListNotes.csproj",
   "Owners": [
     "Iziksquirel"
   ],
-  "Changelog": "1.0.0: first public version."
+  "Changelog": "1.0.1: works with the game update of December 31, 2026."
 }
