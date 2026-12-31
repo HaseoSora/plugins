@@ -1,10 +1,10 @@
 {
   "InternalName": "FlashMail",
   "Repository": "https://github.com/Iziksquirel/FlashMail",
-  "Commit": "4ef1ded5beeec9babdbfa4920538d37860f42a65",
+  "Commit": "6b89b19e4caca61c89328bc94d984e27c4d21d3e",
   "Project": "FlashMail/FlashMail.csproj",
   "Owners": [
     "Iziksquirel"
   ],
-  "Changelog": "1.5.0: names in the mailbox are hidden while Streamer Mode hides names, also with Custom HUD."
+  "Changelog": "1.5.1: works with the game update of December 31, 2026."
 }
