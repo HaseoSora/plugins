@@ -1,10 +1,10 @@
 {
   "InternalName": "GearShortcuts",
   "Repository": "https://github.com/Iziksquirel/GearShortcuts",
-  "Commit": "9fb5f4823fe2ea644194ef5f026b4d58fc325ec6",
+  "Commit": "ced9f508317a7dce4e3f77474d5d452bcd2b056a",
   "Project": "GearShortcuts/GearShortcuts.csproj",
   "Owners": [
     "Iziksquirel"
   ],
-  "Changelog": "1.2.1: when you switch gear, the new shortcuts are there at once. The old ones no longer show greyed out for a moment."
+  "Changelog": "1.2.2: works with the game update of December 31, 2026."
 }
