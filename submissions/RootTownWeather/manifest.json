@@ -1,10 +1,10 @@
 {
   "InternalName": "RootTownWeather",
   "Repository": "https://github.com/Iziksquirel/RootTownWeather",
-  "Commit": "6691528a69fb8f701ab5c10e4bd57f3be5d78292",
+  "Commit": "6c423801305869764b5e935946edb038e991e67a",
   "Project": "RootTownWeather/RootTownWeather.csproj",
   "Owners": [
     "Iziksquirel"
   ],
-  "Changelog": "1.0.3: New Year's fireworks over Λ Carmina Gadelica, Θ Dun Loireag and Σ Fort Ouph, every 9 hours from midnight ET as January 1 begins to midnight at the end of January 3; best seen on the side of the Grunty stable. It stays night in these towns until then. Δ Mac Anu's clock tower shows the time with two hands on its own gear. The clouds of Dun Loireag no longer cut off the rings around the Chaos Gate, or those of players who log in and out. The clock can be dragged anywhere while the ChaosGate menu is open, and stays there; until then it sits under the map, also under the one from Area Map."
+  "Changelog": "1.1.0: weather for Ω Lia Fail, eight kinds, and New Year's fireworks over it at the same times as in the other towns. The light in a town keeps changing while you stand still. The clock stays on while Area Map shows its big map, and in fields and dungeons it now hides with the map as well."
 }
