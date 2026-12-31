@@ -1,10 +1,10 @@
 {
   "InternalName": "RootTownWeather",
   "Repository": "https://github.com/Iziksquirel/RootTownWeather",
-  "Commit": "732053693bbf9e06df67b0c56626cc3a72fd420f",
+  "Commit": "832ceeb4b33f19376c0fcc929ada422db6856e6c",
   "Project": "RootTownWeather/RootTownWeather.csproj",
   "Owners": [
     "Iziksquirel"
   ],
-  "Changelog": "1.1.3: in the Christmas Mac Anu no more red and green lights in the air where the snowman stood."
+  "Changelog": "1.1.4: whenever Δ Mac Anu goes dark for New Year's fireworks, the lights in its windows are on, also if that falls in the town's daytime."
 }
