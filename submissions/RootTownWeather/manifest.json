@@ -1,10 +1,10 @@
 {
   "InternalName": "RootTownWeather",
   "Repository": "https://github.com/Iziksquirel/RootTownWeather",
-  "Commit": "464c95c1bccf92f7ab10864cf2796e6a940c6d8f",
+  "Commit": "6691528a69fb8f701ab5c10e4bd57f3be5d78292",
   "Project": "RootTownWeather/RootTownWeather.csproj",
   "Owners": [
     "Iziksquirel"
   ],
-  "Changelog": "1.0.2: works with Inkwell: its sunlight and shade are there in the root towns too, day and night go with it, people are as dark at night as without it, and its soft glow no longer lays white bands from the bright sky over the houses. The sea of fog below Fort Ouph is softer: it moves in slow waves, and thin haze climbs up the islands instead of a hard line."
+  "Changelog": "1.0.3: New Year's fireworks over Λ Carmina Gadelica, Θ Dun Loireag and Σ Fort Ouph, every 9 hours from midnight ET as January 1 begins to midnight at the end of January 3; best seen on the side of the Grunty stable. It stays night in these towns until then. Δ Mac Anu's clock tower shows the time with two hands on its own gear. The clouds of Dun Loireag no longer cut off the rings around the Chaos Gate, or those of players who log in and out. The clock can be dragged anywhere while the ChaosGate menu is open, and stays there; until then it sits under the map, also under the one from Area Map."
 }
