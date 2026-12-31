@@ -1,10 +1,10 @@
 {
   "InternalName": "LowHealthWarning",
   "Repository": "https://github.com/Iziksquirel/LowHealthWarning",
-  "Commit": "d071b5540820c132c58422ca57f71e3fa28682a4",
+  "Commit": "869d53374e586eb8429b511431f22e79a3c35b67",
   "Project": "LowHealthWarning/LowHealthWarning.csproj",
   "Owners": [
     "Iziksquirel"
   ],
-  "Changelog": "1.1.0: first public version."
+  "Changelog": "1.1.1: works with the game update of December 31, 2026."
 }
