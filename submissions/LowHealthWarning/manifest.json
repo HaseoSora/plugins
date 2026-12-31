@@ -1,10 +1,10 @@
 {
   "InternalName": "LowHealthWarning",
   "Repository": "https://github.com/Iziksquirel/LowHealthWarning",
-  "Commit": "869d53374e586eb8429b511431f22e79a3c35b67",
+  "Commit": "e214640a294d48ee3f1cc924885777827e45ccc3",
   "Project": "LowHealthWarning/LowHealthWarning.csproj",
   "Owners": [
     "Iziksquirel"
   ],
-  "Changelog": "1.1.1: works with the game update of December 31, 2026."
+  "Changelog": "1.1.2: fixes a crash when HP dropped below 25%, new in 1.1.1."
 }
